@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Tienda de Libros</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>Crear cuenta</h1>
+  <form id="registroForm">
+    <label>Nombre: <input type="text" id="nombre" required></label>
+    <label>Apellidos: <input type="text" id="apellidos" required></label>
+    <label>Teléfono: <input type="text" id="telefono" pattern="\d{3} \d{2} \d{2} \d{2}" required></label>
+    <label>Password: <input type="password" id="password" minlength="8" required></label>
+    <label>Áreas de interés:
+      <select id="interes" required>
+        <option value="">Selecciona</option>
+        <option value="programacion">Programación</option>
+        <option value="diseño">Diseño</option>
+        <option value="ciencias">Ciencias</option>
+      </select>
+    </label>
+    <label>Fecha de nacimiento: <input type="date" id="fecha" required></label>
+    <label><input type="checkbox" id="acepto" required> Acepto los términos de protección de datos</label>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <div id="libros" style="display:none;">
+    <h2>Selecciona libros</h2>
+    <form id="pedidoForm">
+      <label>Nombre del libro: <input type="text" id="libro" required></label>
+      <label>Precio: <input type="number" id="precio" step="0.01" required></label>
+      <label>IVA:
+        <select id="iva">
+          <option value="0.10">Reducido (10%)</option>
+          <option value="0.21">Normal (21%)</option>
+        </select>
+      </label>
+      <label>Resultado: <input type="text" id="resultado" readonly></label>
+      <button type="button" onclick="calcular()">Calcular</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
